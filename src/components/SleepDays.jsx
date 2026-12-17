@@ -5,6 +5,14 @@ import SleepRhythm from './SleepRhythm.jsx';
 
 const ROW_HEIGHT = 12;
 
+export const STAGE_CLASSES = {
+  deep: 'bg-deep',
+  light: 'bg-light',
+  rem: 'bg-rem',
+  awake: 'outline-1 outline-dashed -outline-offset-1 outline-awake',
+  nap: 'bg-nap',
+};
+
 function SleepDay({ date, segments, index, count }) {
   const intervals = segments.map(([start, end, stage]) => ({
     name: STAGES[stage].name,
@@ -14,12 +22,20 @@ function SleepDay({ date, segments, index, count }) {
   }));
 
   return (
-    <div class="day" role="listitem" aria-posinset={index + 1} aria-setsize={count}>
-      <time class="date" dateTime={date} title={date}>{date.slice(5).replace('-', '/')}</time>
-      <div class="track" role="img" aria-label={intervals.map(({ label }) => label).join('、') || '記録なし'}>
+    <div
+      class="col-span-full grid h-(--row-height) grid-cols-subgrid items-center"
+      role="listitem" aria-posinset={index + 1} aria-setsize={count}
+    >
+      <time class="leading-(--row-height) whitespace-nowrap" dateTime={date} title={date}>
+        {date.slice(5).replace('-', '/')}
+      </time>
+      <div
+        class="relative h-[10px] min-w-0 bg-time-ticks before:absolute before:inset-x-0 before:top-1/2 before:h-px before:bg-line"
+        role="img" aria-label={intervals.map(({ label }) => label).join('、') || '記録なし'}
+      >
         <For each={intervals}>
           {({ name, label, left, width }) => (
-            <span class={`segment ${name}`} style={{ left, width }} title={label} aria-hidden="true" />
+            <span class={`absolute top-0 h-full ${STAGE_CLASSES[name]}`} style={{ left, width }} title={label} aria-hidden="true" />
           )}
         </For>
       </div>
@@ -42,6 +58,7 @@ export default function SleepDays({ data }) {
   return (
     <div
       id="records"
+      class="relative col-span-full mb-px grid grid-cols-subgrid content-start [overflow-anchor:none]"
       role="list"
       aria-label="日別の睡眠記録、新しい日付順"
       style={{

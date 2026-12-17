@@ -21,6 +21,8 @@
     "solid-js": "^1.9.21"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
     "wrangler": "^4.175.0"
   }
 }

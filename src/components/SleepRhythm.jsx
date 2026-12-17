@@ -4,7 +4,9 @@ import { For } from 'solid-js';
 import { MINUTES_PER_DAY } from '../lib/sleep.mjs';
 
 const RADIANS = 2 * Math.PI / MINUTES_PER_DAY;
-const SMOOTHING_RADIUS = 3;
+const LOCAL_RADIUS = 1;
+const TREND_RADIUS = 2;
+const DURATION_RADIUS = 3;
 
 export default function SleepRhythm({ rows }) {
   const x = new Float64Array(rows.length);
@@ -24,18 +26,33 @@ export default function SleepRhythm({ rows }) {
     }
   });
 
-  // Smooth across dates, giving missing days no weight in the mean duration.
-  for (const values of [x, y, minutes, observed]) blur(values, SMOOTHING_RADIUS);
-
+  // Follow the local direction before averaging over a longer window.
+  // A wide circular mean can pull opposite sides of a turn together.
+  blur(x, LOCAL_RADIUS);
+  blur(y, LOCAL_RADIUS);
+  const weight = new Float64Array(rows.length);
+  const position = new Float64Array(rows.length);
   let previous = 0;
+  for (let i = 0; i < rows.length; i++) {
+    const strength = Math.hypot(x[i], y[i]);
+    if (strength <= Number.EPSILON * rows.length) continue;
+    const phase = Math.atan2(y[i], x[i]) / RADIANS;
+    previous = phase + Math.round((previous - phase) / MINUTES_PER_DAY) * MINUTES_PER_DAY;
+    weight[i] = strength;
+    position[i] = previous * strength;
+  }
+
+  // Average on the unwrapped time axis. Scattered phases get less weight.
+  blur(position, TREND_RADIUS);
+  blur(weight, TREND_RADIUS);
+  blur(minutes, DURATION_RADIUS);
+  blur(observed, DURATION_RADIUS);
+
   let left = Infinity;
   let right = -Infinity;
   const bounds = rows.map((_, i) => {
-    if (observed[i] <= 0 || !Math.hypot(x[i], y[i])) return null;
-    const phase = Math.atan2(y[i], x[i]) / RADIANS;
-    // Unwrap before fitting so a crossing at noon follows the short arc.
-    const center = phase + Math.round((previous - phase) / MINUTES_PER_DAY) * MINUTES_PER_DAY;
-    previous = center;
+    if (observed[i] <= 0 || weight[i] <= Number.EPSILON * rows.length) return null;
+    const center = position[i] / weight[i];
     const half = minutes[i] / observed[i] / 2;
     left = Math.min(left, center - half);
     right = Math.max(right, center + half);
@@ -53,7 +70,7 @@ export default function SleepRhythm({ rows }) {
   // Clip the same continuous ribbon into the 24-hour clock on each turn.
   const turns = range(Math.floor(left / MINUTES_PER_DAY), Math.ceil(right / MINUTES_PER_DAY));
   return (
-    <div class="rhythm-band rhythm" aria-hidden="true">
+    <div class="pointer-events-none absolute inset-0 col-start-2 bg-rhythm-stripes [clip-path:url(#rhythm-clip)]" aria-hidden="true">
       <svg width="0" height="0">
         <defs>
           <path id="rhythm-path" d={path} />
