@@ -1,0 +1,24 @@
+{
+  "name": "sleep-timeline",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "import": "node scripts/import-sleep.mjs",
+    "dev": "astro dev",
+    "build": "astro build",
+    "deploy": "npm test && npm run build && wrangler deploy",
+    "preview": "astro preview",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@astrojs/solid-js": "^7.1.6",
+    "@tanstack/solid-virtual": "^3.14.2",
+    "astro": "^7.5.2",
+    "fflate": "^0.8.4",
+    "solid-js": "^1.9.21"
+  },
+  "devDependencies": {
+    "wrangler": "^4.175.0"
+  }
+}

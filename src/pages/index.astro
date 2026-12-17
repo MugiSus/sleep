@@ -1,0 +1,25 @@
+---
+import { existsSync, readFileSync } from 'node:fs';
+import Timeline from '../components/Timeline.jsx';
+import { validateData } from '../lib/sleep.mjs';
+import '../styles/global.css';
+
+const source = 'private/timeline.json';
+const published = existsSync(source)
+  ? validateData(JSON.parse(readFileSync(source, 'utf8')))
+  : undefined;
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="前日の正午から当日の正午まで、日ごとの睡眠とその段階を一覧で表示します。" />
+    <link rel="canonical" href={Astro.site} />
+    <title>Sleep Timeline</title>
+  </head>
+  <body>
+    <Timeline client:load published={published} />
+    <noscript>睡眠の表示にはJavaScriptが必要です。</noscript>
+  </body>
+</html>

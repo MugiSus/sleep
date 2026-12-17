@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.dev.vars*
+.env*
+*.zip
+*.csv
+sleep-data.*
+private/
+.DS_Store
