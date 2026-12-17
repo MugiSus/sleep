@@ -7,7 +7,7 @@
     "import": "node scripts/import-sleep.mjs",
     "dev": "astro dev",
     "build": "astro build",
-    "deploy": "npm test && npm run build && wrangler deploy",
+    "build:production": "mkdir -p private && wrangler kv key get timeline.json --remote --namespace-id \"$SLEEP_KV_NAMESPACE_ID\" > private/cloudflare.json && SLEEP_DATA_FILE=private/cloudflare.json npm run build",
     "preview": "astro preview",
     "test": "node --test"
   },

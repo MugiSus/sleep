@@ -4,8 +4,8 @@ import Timeline from '../components/Timeline.jsx';
 import { validateData } from '../lib/sleep.mjs';
 import '../styles/global.css';
 
-const source = 'private/timeline.json';
-const published = existsSync(source)
+const source = process.env.SLEEP_DATA_FILE ?? 'private/timeline.json';
+const published = process.env.SLEEP_DATA_FILE || process.env.WORKERS_CI || existsSync(source)
   ? validateData(JSON.parse(readFileSync(source, 'utf8')))
   : undefined;
 ---
