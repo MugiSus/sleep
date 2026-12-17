@@ -70,10 +70,15 @@ export default function SleepRhythm({ rows }) {
   // Clip the same continuous ribbon into the 24-hour clock on each turn.
   const turns = range(Math.floor(left / MINUTES_PER_DAY), Math.ceil(right / MINUTES_PER_DAY));
   return (
-    <div class="pointer-events-none absolute inset-0 col-start-2 bg-rhythm-stripes [clip-path:url(#rhythm-clip)]" aria-hidden="true">
-      <svg width="0" height="0">
+    <div class="pointer-events-none absolute inset-0 col-start-2" aria-hidden="true">
+      <div class="absolute inset-0 bg-rhythm-stripes [clip-path:url(#rhythm-clip)]" />
+      <svg
+        class="absolute inset-0 z-1 size-full overflow-hidden"
+        viewBox={`0 0 ${MINUTES_PER_DAY} ${rows.length}`}
+        preserveAspectRatio="none"
+      >
         <defs>
-          <path id="rhythm-path" d={path} />
+          <path id="rhythm-path" d={path} vector-effect="non-scaling-stroke" />
           <clipPath id="rhythm-clip" clipPathUnits="objectBoundingBox">
             <For each={turns}>
               {turn => (
@@ -85,6 +90,11 @@ export default function SleepRhythm({ rows }) {
             </For>
           </clipPath>
         </defs>
+        <g class="fill-none stroke-1 stroke-white" stroke-dasharray="3 3">
+          <For each={turns}>
+            {turn => <use href="#rhythm-path" x={-turn * MINUTES_PER_DAY} />}
+          </For>
+        </g>
       </svg>
     </div>
   );
