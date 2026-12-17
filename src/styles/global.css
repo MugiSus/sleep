@@ -23,16 +23,21 @@
 
 @utility time-track {
   @apply relative h-[10px] min-w-0;
-  --tick: linear-gradient(var(--color-tick), var(--color-tick));
-  background:
-    var(--tick) 0% 50% / 1px 4px no-repeat,
-    var(--tick) 25% 50% / 1px 4px no-repeat,
-    var(--tick) 50% 50% / 1px 4px no-repeat,
-    var(--tick) 75% 50% / 1px 4px no-repeat,
-    var(--tick) 100% 50% / 1px 4px no-repeat;
 
+  /* Only the ticks and baseline sit behind the rhythm stripes. */
   &::before {
-    @apply absolute inset-x-0 top-1/2 h-px bg-line content-[''];
+    @apply absolute inset-0 -z-1 content-[''];
+    --tick: linear-gradient(var(--color-tick), var(--color-tick));
+    background:
+      var(--tick) 0% 50% / 1px 4px no-repeat,
+      var(--tick) 25% 50% / 1px 4px no-repeat,
+      var(--tick) 50% 50% / 1px 4px no-repeat,
+      var(--tick) 75% 50% / 1px 4px no-repeat,
+      var(--tick) 100% 50% / 1px 4px no-repeat;
+  }
+
+  &::after {
+    @apply absolute inset-x-0 top-1/2 -z-1 h-px bg-line content-[''];
   }
 
   & > span {

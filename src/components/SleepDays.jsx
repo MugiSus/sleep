@@ -36,7 +36,7 @@ export default function SleepDays({ data }) {
   return (
     <div
       id="records"
-      class="relative col-span-full mb-px grid grid-cols-subgrid leading-[12px]"
+      class="relative isolate col-span-full mb-px grid grid-cols-subgrid leading-[12px]"
       role="list"
       aria-label="日別の睡眠記録、新しい日付順"
       style={{ '--minute': `calc(100% / ${MINUTES_PER_DAY})` }}
