@@ -24,13 +24,17 @@ npm run build
 npm run preview
 ```
 
-変換処理は、日付・時間帯・睡眠段階だけを `private/timeline.json` に保存します。次回以降のビルドもこのファイルを使います。別のファイルを取り込むと記録全体を置き換えます。
+変換処理は、日付・時間帯・睡眠段階だけを `private/timeline.json` に保存します。ローカルで別のファイルを取り込むと記録全体を置き換えます。
 
 **公開したページからは全期間の記録を取得できます。** 元のエクスポート、`private/`、生成物の `dist/` は Git の管理対象外です。アカウント情報やデバイス情報を公開用データに追加しないでください。
 
 ## デプロイ
 
-Cloudflare の対象アカウントに Wrangler でログインした環境で `npm run deploy` を実行すると、テストとビルドの後に `dist/` を Workers Static Assets へ公開します。独自ドメインは `wrangler.jsonc` に設定しています。GitHub への push ではデプロイされません。
+GitHub の `main` に push すると Cloudflare Workers Builds が自動でテストとビルドを実行し、成功した場合にだけ `dist/` を公開します。プレビュー用のデプロイは無効です。
+
+本番では、ビルド時に Cloudflare KV の `sleep-mugisus-me` 名前空間から `timeline.json` を取得します。名前空間の ID は Workers Builds の `SLEEP_KV_NAMESPACE_ID` に設定します。取得や検証に失敗するとビルドが止まり、公開中のページは維持されます。
+
+記録を更新するときは、ローカルで内容を確認した後に KV の同じキーを更新し、Workers Builds で `main` を再ビルドします。コードだけを更新するときは KV の操作は不要です。
 
 ## データ形式
 
