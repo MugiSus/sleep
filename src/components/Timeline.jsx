@@ -24,7 +24,7 @@ export default function Timeline({ published }) {
             <span class={LEGEND_ITEM} lang="en">
               <i class="bg-rhythm-stripes outline-1 outline-dashed -outline-offset-1 outline-white" />Estimated sleep rhythm
             </span>
-            <a class="ml-auto underline-offset-2 hover:underline" href={import.meta.env.SITE}>sleep.mugisus.me</a>
+            <a class="ml-auto underline-offset-2 hover:underline" href="https://mugisus.me/">mugisus.me</a>
           </div>
         </div>
         <div class="col-start-2 grid h-[26px] items-center pb-2" aria-label="前日の正午から当日の正午まで">
