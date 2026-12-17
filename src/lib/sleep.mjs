@@ -6,11 +6,11 @@ const MAX_DAYS = 20_000;
 
 // The order is part of the normalized file format.
 export const STAGES = [
-  { name: 'deep', label: '深い睡眠', key: 'PROFESSIONAL_SLEEP_DEEP' },
-  { name: 'light', label: '浅い睡眠', key: 'PROFESSIONAL_SLEEP_SHALLOW' },
-  { name: 'rem', label: 'REM睡眠', key: 'PROFESSIONAL_SLEEP_DREAM' },
-  { name: 'awake', label: '覚醒', key: 'PROFESSIONAL_SLEEP_WAKE' },
-  { name: 'nap', label: '昼寝（段階なし）', short: '昼寝', key: 'PROFESSIONAL_SLEEP_NOON' },
+  { name: 'deep', label: 'deep sleep', key: 'PROFESSIONAL_SLEEP_DEEP' },
+  { name: 'light', label: 'light sleep', key: 'PROFESSIONAL_SLEEP_SHALLOW' },
+  { name: 'rem', label: 'REM sleep', key: 'PROFESSIONAL_SLEEP_DREAM' },
+  { name: 'awake', label: 'awake', key: 'PROFESSIONAL_SLEEP_WAKE' },
+  { name: 'nap', label: 'nap', key: 'PROFESSIONAL_SLEEP_NOON' },
 ];
 const CODES = new Map(STAGES.map(({ key }, index) => [key, index]));
 

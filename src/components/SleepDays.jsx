@@ -1,6 +1,7 @@
 import { createWindowVirtualizer } from '@tanstack/solid-virtual';
 import { createSignal, For, onMount } from 'solid-js';
 import { clock, dateFor, MINUTES_PER_DAY, STAGES } from '../lib/sleep.mjs';
+import SleepRhythm from './SleepRhythm.jsx';
 
 const ROW_HEIGHT = 12;
 
@@ -49,6 +50,7 @@ export default function SleepDays({ data }) {
         'padding-top': `${days.getVirtualItems()[0]?.start ?? 0}px`,
       }}
     >
+      <SleepRhythm rows={data.rows} />
       <For each={days.getVirtualItems()}>
         {({ index }) => (
           <SleepDay
