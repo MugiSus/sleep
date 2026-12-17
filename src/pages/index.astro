@@ -18,7 +18,6 @@ const published = process.env.SLEEP_DATA_FILE || process.env.WORKERS_CI || exist
     <title>Sleep Timeline</title>
   </head>
   <body>
-    <Timeline client:load published={published} />
-    <noscript>睡眠の表示にはJavaScriptが必要です。</noscript>
+    <Timeline published={published} />
   </body>
 </html>

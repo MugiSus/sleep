@@ -1,6 +1,6 @@
 # Sleep Timeline
 
-[sleep.mugisus.me](https://sleep.mugisus.me) は、前日の正午から当日の正午までの睡眠を日本時間で表示します。新しい日付が上に並び、記録がない日も1行残ります。Astro で静的なページを生成し、SolidJS と TanStack Virtual でスクロール位置に応じて表示する行を入れ替えます。
+[sleep.mugisus.me](https://sleep.mugisus.me) は、前日の正午から当日の正午までの睡眠を日本時間で表示します。新しい日付が上に並び、記録がない日も1行残ります。Astro と SolidJS で全日分の行と推定帯をビルド時に生成します。JavaScript を無効にしても全期間を表示でき、ページ全体のスクリーンショットに画面外の記録も含まれます。
 
 ## 開発
 

@@ -13,7 +13,6 @@
   },
   "dependencies": {
     "@astrojs/solid-js": "^7.1.6",
-    "@tanstack/solid-virtual": "^3.14.2",
     "astro": "^7.5.2",
     "d3-array": "^3.2.5",
     "d3-shape": "^3.2.1",

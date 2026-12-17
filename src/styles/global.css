@@ -21,7 +21,8 @@
   --background-image-rhythm-stripes: repeating-linear-gradient(135deg, var(--color-rhythm) 0 1.25px, transparent 1.25px 5px);
 }
 
-@utility bg-time-ticks {
+@utility time-track {
+  @apply relative h-[10px] min-w-0;
   --tick: linear-gradient(var(--color-tick), var(--color-tick));
   background:
     var(--tick) 0% 50% / 1px 4px no-repeat,
@@ -29,4 +30,14 @@
     var(--tick) 50% 50% / 1px 4px no-repeat,
     var(--tick) 75% 50% / 1px 4px no-repeat,
     var(--tick) 100% 50% / 1px 4px no-repeat;
+
+  &::before {
+    @apply absolute inset-x-0 top-1/2 h-px bg-line content-[''];
+  }
+
+  & > span {
+    @apply absolute inset-y-0;
+    left: calc(var(--start) * var(--minute));
+    width: calc(var(--duration) * var(--minute));
+  }
 }
